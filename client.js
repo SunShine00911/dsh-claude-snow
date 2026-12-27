@@ -18,7 +18,7 @@ const airDrag = .50
 const rollingFriction = 230
 const sillTime = 69
 const maxRadius = 48
-const maxDepth = 57
+const maxDepth = 84
 const packing = Math.sqrt(maxDepth)
 // An unfinished roll can still be picked up and placed deliberately. Only
 // tiny or very unequal balls stick on lateral contact; peers push each other.
@@ -126,8 +126,11 @@ class Ledge {
       const u = i / n
       const bank = Math.pow(Math.abs(2 * u - 1), 2.6)
       const ripples = Math.sin(32 * u) * .08 + Math.cos(12 * u) * .07 + Math.sin(68 * u) * .03
-      const rate = this.floor ? .21 + .62 * bank + ripples : .44 + ripples * .55
-      const cap = this.floor ? 22 + 31 * bank : 14 + 1.7 * Math.cos(u * 13)
+      // The composer bed matures to roughly 35–45 px, not a thin rime. Snowfall
+      // adds about a pixel per second after a sweep and slows near the cap;
+      // weak lateral flow relaxes sharp cuts into a rolling, granular surface.
+      const rate = this.floor ? .21 + .62 * bank + ripples : 1.12 + ripples * .8
+      const cap = this.floor ? 22 + 31 * bank : 39 + 3.4 * Math.cos(u * 13) + 1.8 * Math.sin(u * 7 + .6)
       const snowfall = Math.max(0, rate * clamp((cap - h[i]) / 3, 0, 1))
       const flow = (h[Math.max(0, i - 1)] + h[Math.min(n, i + 1)] - 2 * h[i]) * .42
       this.tmp[i] = clamp(h[i] + (flow + snowfall) * dt, 0, maxDepth)

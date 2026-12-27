@@ -28,6 +28,8 @@ The repository includes a ready-to-load `client.js`. **No Node.js, package manag
 
 Everything runs locally in the window. The plugin does not read message contents, make network requests, call a model or save the scene to disk. Refreshing the window starts over. Snowcraft follows the DSH theme and respects the system's reduced-motion setting.
 
+The bed itself is one continuous height field. Snowfall thickens it to a mature depth of roughly 35–45 px; a rolling ball excavates snow along its path and grows by that amount; a heavy ball compacts a crater on landing; and a collapsing figure deposits its volume back into the same field. Cut swaths keep catching snow and fill back in over roughly ten to twenty seconds. The height ceiling is 84 px so local drifts still have room above the mature bed.
+
 ## Development
 
 Use Node.js 24. The build and test scripts use only Node.js built-ins, so there is no `npm install` step.
