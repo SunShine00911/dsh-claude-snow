@@ -729,6 +729,24 @@ class World {
     // while keeping fast lateral flicks in the collision path.
     const placing = s.gentle || (s.vy >= 0 && s.vy < 1100 && Math.abs(s.vx) < 500)
     if (!placing || s.vy < 0 || s.vy > 1100) return false
+    // Placing a fourth ball on a completed figure, or a disproportionately
+    // large ball on a two-layer figure, overwhelms it and both become a drift.
+    // Ordinary heads still reach the normal stacking path below.
+    let crush, crushDistance = Infinity
+    for (const b of l.balls) {
+      if (b.r < 6) continue
+      const parts = l.layers(b, l.body(b))
+      if (parts.length < 2) continue
+      const target = parts.at(-1)
+      const tooMany = parts.length > 2
+      const tooBig = parts.length === 2 && s.r >= target.r * 1.32
+      if (!tooMany && !tooBig) continue
+      const dx = Math.abs(target.x - s.x), dy = target.y - s.y
+      if (dx > target.r * .84 + 5 || dy < target.r * .33 ||
+          dy > target.r + s.r + extra || dx >= crushDistance) continue
+      crush = b; crushDistance = dx
+    }
+    if (crush) { this.collapse(l, crush, s); return true }
     let best, lower, distance = Infinity
     for (const b of l.balls) {
       // A body can accept a head; a two-layer figure can accept one final
@@ -775,9 +793,14 @@ class World {
     l.version++
   }
 
-  collapse(l, b) {
+  collapse(l, b, incoming = null) {
     const base = l.body(b)
     const parts = l.layers(b, base).map(part => ({ ...part }))
+    if (incoming) {
+      const top = parts.at(-1)
+      parts.push({ kind: 'incoming', x: top.x, y: top.y - top.r - incoming.r * .92,
+        r: incoming.r, angle: incoming.angle || 0 })
+    }
     const r = Math.hypot(...parts.map(part => part.r))
     this.collapses.push({ l, u: b.u, base: parts[0], head: parts.at(-1), parts, age: 0, r, progress: 0 })
     if (parts.length > 1) {
