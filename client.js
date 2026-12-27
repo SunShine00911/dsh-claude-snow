@@ -1091,16 +1091,35 @@ function sphere(c, p, angle, light, flatten = 0) {
   c.restore()
 }
 
+// Three clear back-and-forth waves over 2.4 s, starting just after the new
+// layer appears. Both the second and the third layer trigger a fresh greeting.
+function waveAngle(age, reduced, layers) {
+  if (reduced || layers < 2) return 0
+  const t = age - .10, duration = 2.4
+  if (t < 0 || t >= duration) return 0
+  return smooth(t / .16) * smooth((duration - t) / .18) * Math.sin(t * TAU * 1.25) * .16
+}
+
 function snowman(c, b, parts, light, time, reduced) {
   const appear = reduced ? 1 : clamp((time-b.born)/.105, 0, 1)
   const lower = parts.at(-2), h = parts.at(-1), r = lower.r
+  const age = time - b.born
+  const wave = waveAngle(age, reduced, parts.length)
   c.save()
   c.globalAlpha = appear
   c.strokeStyle = light ? '#53606b' : '#40403f'
   c.lineWidth = clamp(r * .095, 1.45, 3)
   c.lineCap = 'round'
   for (const sign of [-1, 1]) {
-    const point = (x, y) => [lower.x + (.84+(x-.84)*appear)*r*sign, lower.y + y*r]
+    const point = (x, y) => {
+      if (sign === 1 && wave !== 0) {
+        // Swing the whole right twig around the point where it meets the snow.
+        const dx = x - .85, dy = y + .19, cos = Math.cos(wave), sin = Math.sin(wave)
+        x = .85 + dx*cos - dy*sin
+        y = -.19 + dx*sin + dy*cos
+      }
+      return [lower.x + (.84+(x-.84)*appear)*r*sign, lower.y + y*r]
+    }
     c.beginPath()
     c.moveTo(...point(.85, -.19))
     c.lineTo(...point(1.13, -.39))

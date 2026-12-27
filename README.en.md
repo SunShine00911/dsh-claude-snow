@@ -26,7 +26,7 @@ The repository includes a ready-to-load `client.js`. **No Node.js, package manag
 | Clear the sill | After about a minute, snow starts collecting at the bottom of the window. Brush sideways to clear it, or drag to roll a ball. |
 | Reach controls | Hold `Alt` to hide the overlay temporarily. Press `Esc` to cancel a drag. |
 
-Everything runs locally in the window. The plugin does not read message contents, make network requests, call a model or save the scene to disk. Refreshing the window starts over. Snowcraft follows the DSH theme and respects the system's reduced-motion setting.
+Everything runs locally in the window. The plugin does not read message contents, make network requests, call a model or save the scene to disk. Refreshing the window starts over. Each time a snowman takes shape (at two layers or with its third layer) it swings its right twig arm three times over about 2.4 seconds; this decorative motion stops when the system requests reduced motion. Snowcraft follows the DSH theme.
 
 ## Development
 
