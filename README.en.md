@@ -21,6 +21,7 @@ The repository includes a ready-to-load `client.js`. **No Node.js, package manag
 | Roll | Move sideways through fresh snow on the composer without clicking. Unfinished rolls settle back into the bank. |
 | Merge | Gently nudge a tiny ball into another one. Larger, similarly sized balls push one another instead. |
 | Stack | Drag a smaller ball directly above a larger one, pause, then release. Stack up to three layers or lift the top one back off. |
+| Press a crater | Gently set a large ball into deep snow. The surface sinks with a soft lip and leaves the ball half buried. |
 | Throw | Lift a ball, flick and release. Hard impacts shatter snowballs. A well-aimed hit can knock off the top layer. |
 | Rebuild | Drag the snowman's body to press it back into loose snow. |
 | Clear the sill | After about a minute, snow starts collecting at the bottom of the window. Brush sideways to clear it, or drag to roll a ball. |

@@ -145,6 +145,38 @@ class Ledge {
     this.version++
   }
 
+  // A heavy ball placed into deep snow settles into a rounded bowl and pushes
+  // part of the displaced snow up into a soft rim. Small crumbs don't dig.
+  dent(x, r) {
+    const depth = Math.min(r * .68, this.depth(x) * .62)
+    if (depth < .8) return 0
+    const c = (x - this.left) / this.dx, w = Math.max(1.4, r * .92 / this.dx)
+    const first = Math.max(0, Math.floor(c - 2.3 * w)), last = Math.min(this.n, Math.ceil(c + 2.3 * w))
+    const rim = new Float64Array(last - first + 1)
+    let removed = 0, rimWeight = 0
+    for (let i = first; i <= last; i++) {
+      const before = this.h[i]
+      const after = Math.max(.14, before - depth * bell((i - c) / w))
+      this.h[i] = after
+      removed += this.dx * (before - after)
+      const t = Math.abs((i - c) / w)
+      if (t > .6) {
+        rim[i - first] = bell((t - 1.35) / .55)
+        rimWeight += rim[i - first]
+      }
+    }
+    if (removed > 0) {
+      // Keep a little more than half of the displaced snow in the raised lip;
+      // the rest represents compaction. This also prevents runaway growth.
+      const lift = removed * .48 / Math.max(.001, rimWeight * this.dx)
+      for (let i = first; i <= last; i++) {
+        if (rim[i - first] > 0) this.h[i] = clamp(this.h[i] + lift * rim[i - first], 0, maxDepth)
+      }
+      this.version++
+    }
+    return removed
+  }
+
   // Integrate a rounded contact patch along the path. Two adjacent strokes
   // give the same exposure as one long one, even at subpixel mouse speeds.
   sweep(from, to, radius, cut) {
@@ -714,6 +746,8 @@ class World {
       l.mound(ball.x, ball.r * .82, ball.r * 1.30)
       return
     }
+    // Only a real ball, not a loose seed, presses a crater into a deep drift.
+    if (!ball.seed && ball.r >= 18) l.dent(x, ball.r)
     const u = (x - l.left) / l.width
     const settled = { u, vx, r: ball.r, angle: ball.angle, head: 0, headAngle: 0,
       mid: 0, midAngle: 0, lookX: 0, lookY: 0, born: this.time,
