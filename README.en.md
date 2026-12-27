@@ -12,7 +12,7 @@ Snowcraft puts a playable snowbank on the chat composer in **DeepSeek Harness (D
 2. In DSH, open **Plugins → Add plugin** and choose the local directory option. Select the folder containing both `package.json` and `cordis.patch.yml`, not the ZIP or the `src` folder.
 3. Make sure **Snowcraft** is enabled. Open a conversation with a visible composer and move the mouse along its snowy top edge.
 
-The repository includes a ready-to-load `client.js`. **No Node.js, package manager or API key is needed to install the plugin.** Keep the selected directory in place: DSH links to it. The declared DSH compatibility range is `^0.3.0-rc.3`. This is an independent community plugin.
+The repository includes a ready-to-load `client.js`. **No Node.js, package manager or API key is needed to install the plugin.** Keep the selected directory in place: DSH links to it. The declared DSH compatibility range is `^0.3.0-rc.3 || ^0.4.0-rc.1`. This is an independent community plugin.
 
 ## Controls
 

@@ -6,7 +6,7 @@
   "keywords": ["deepseek-harness", "dsh-plugin", "snow", "canvas"],
   "description": "Roll, lift, stack and throw snow on the DSH composer and window sill.",
   "type": "module",
-  "engines": { "dsh": "^0.3.0-rc.3" },
+  "engines": { "dsh": "^0.3.0-rc.3 || ^0.4.0-rc.1" },
   "scripts": {
     "build": "node build.mjs",
     "test": "node build.mjs --check && node --check index.js && node --check client.js && node --test test/*.test.js"
